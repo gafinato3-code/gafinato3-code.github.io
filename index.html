@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gafinato Group</title>
-  <meta name="description" content="Gafinato Group: um grupo, vários projetos.">
+  <title>Gafinato Group | Aplicativos sob medida</title>
+  <meta name="description" content="Desenvolvimento de aplicativos iOS, Android e multiplataforma sob medida. Tiramos sua ideia do papel com design profissional e código escalável.">
   <meta name="theme-color" content="#0c1c20">
   <style>
     :root {
@@ -22,6 +22,8 @@
       background: var(--fundo);
       color: var(--texto);
       font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      font-size: 1.15rem;
+      line-height: 1.6;
     }
     .desenho {
       position: absolute;
@@ -36,12 +38,12 @@
     .desenho .cheio { fill: var(--destaque); stroke: none; }
     header, main { position: relative; }
     header {
-      min-height: 78vh;
-      min-height: 78svh;
+      min-height: 88vh;
+      min-height: 88svh;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding-bottom: clamp(40px, 7vh, 80px);
+      padding-bottom: clamp(40px, 8vh, 88px);
     }
     h1 {
       font-size: clamp(2.6rem, 12.5vw, 11rem);
@@ -51,28 +53,28 @@
     }
     h1 span { color: var(--destaque); }
     header p {
-      max-width: 34ch;
-      margin-top: 24px;
-      font-size: clamp(1.1rem, 2vw, 1.5rem);
-      line-height: 1.5;
-      color: var(--suave);
+      max-width: 30ch;
+      margin-top: 28px;
+      font-size: clamp(1.3rem, 2.6vw, 2rem);
+      line-height: 1.35;
     }
-    main { padding-bottom: 72px; }
-    h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; }
-    ul { list-style: none; padding: 0; margin-top: 24px; border-top: 1px solid var(--linha); }
-    li {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px 24px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--linha);
-      font-size: 1.2rem;
+    section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 24px 48px;
+      padding: clamp(40px, 7vw, 80px) 0;
+      border-top: 1px solid var(--linha);
     }
-    li span { color: var(--suave); font-size: 1.05rem; }
-    li a { color: var(--destaque); text-underline-offset: 4px; }
-    :focus-visible { outline: 2px solid var(--destaque); outline-offset: 4px; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+    section p { max-width: 62ch; color: var(--suave); }
+    section p + p { margin-top: 1em; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 20px 0; border-bottom: 1px solid var(--linha); }
+    li:first-child { padding-top: 0; }
+    li:last-child { border: 0; padding-bottom: 0; }
+    li strong { display: block; font-size: 1.25rem; font-weight: 600; }
+    li span { color: var(--suave); }
+    @media (max-width: 760px) { section { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -85,14 +87,24 @@
   </svg>
   <header>
     <h1>gafinato<span>group</span></h1>
-    <p>Um grupo, vários projetos. O primeiro está a caminho.</p>
+    <p>Transformamos sua ideia em aplicativos sob medida.</p>
   </header>
   <main>
-    <h2>Projetos</h2>
-    <ul>
-      <!-- Para cada projeto pronto: <li>Nome <a href="/pasta/">Abrir site</a></li> -->
-      <li>Primeiro projeto <span>Em preparação</span></li>
-    </ul>
+    <section>
+      <h2>O que fazemos</h2>
+      <ul>
+        <li><strong>Ideia e design</strong><span>Concepção, protótipo e telas intuitivas, fáceis de usar todos os dias.</span></li>
+        <li><strong>Desenvolvimento e testes</strong><span>Aplicativos para iOS e Android, rápidos e prontos para crescer com você.</span></li>
+        <li><strong>Lançamento e manutenção</strong><span>Publicação na App Store e no Google Play, com manutenção contínua.</span></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Sobre nós</h2>
+      <div>
+        <p>Ajudamos empresas e empreendedores a inovar através da tecnologia. Cuidamos de todo o ciclo de vida do seu aplicativo, da ideia à manutenção.</p>
+        <p>Nosso foco é entregar soluções digitais seguras, com bom desempenho e alinhadas aos objetivos do seu negócio.</p>
+      </div>
+    </section>
   </main>
 </body>
 </html>
