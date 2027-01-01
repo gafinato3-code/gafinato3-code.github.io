@@ -3,23 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ajude quem foi afetado pelo clima | Gafinato Group</title>
-<meta name="description" content="Doações para pessoas afetadas pelo clima. Doe por Pix ou cartão pelo Mercado Pago.">
+<title>Apoie meu trabalho | Gafinato Group</title>
+<meta name="description" content="Apoie o trabalho de Martinho, do Gafinato Group, por Pix.">
 
 <script>
 /* ============================================================
    EDITE SÓ ESTA PARTE. Escreva sempre entre as aspas.
    ============================================================ */
 const DADOS = {
-  nome: "",            // quem organiza a campanha
-  titulo: "Ajude quem foi afetado pelo clima",
+  titulo: "Apoie meu trabalho",
   historia: [          // cada linha entre aspas é um parágrafo
-    "El Niño e La Niña mudam as chuvas no Brasil e podem agravar enchentes e secas.",
-    "",                // quem vai ser ajudado, em qual cidade, e o que aconteceu
+    "Meu nome é Martinho e criei o Gafinato Group. Se você gosta do que eu faço, pode me apoiar com o valor que quiser.",
   ],
-  comoChega: [         // como o dinheiro chega até as pessoas
-    "",                // quem recebe, como é entregue e o que vai ser comprado
-    "",                // onde você vai mostrar os comprovantes
+  destino: [           // para onde vai o dinheiro
+    "O Pix vai direto para mim, Martinho Pereira do Nascimento, para apoiar o meu trabalho. Não é uma campanha de caridade.",
   ],
   contato: "",         // WhatsApp, Instagram ou e-mail (opcional)
 
@@ -36,9 +33,9 @@ const DADOS = {
   // a chave fica visível para quem visita o site.
   // Se for celular, escreva assim: +5511999999999
   pix: {
-    chave: "",
-    titular: "",       // nome do dono da conta
-    cidade: "",        // cidade do dono da conta
+    chave: "c2077f91-7a01-4497-8c0e-4666c861c735",
+    titular: "Martinho Pereira do Nascimento",
+    cidade: "Brasil",  // campo obrigatório no código Pix; troque pela cidade se quiser
   },
 };
 /* ================== FIM DA PARTE EDITÁVEL ================== */
@@ -48,12 +45,10 @@ const DADOS = {
   :root { --fundo:#0c1c20; --tinta:#eef4f2; --suave:#a3b9ba; --linha:#29444a; --verde:#ffad85; --sol:#ffad85; --papel:#12272c; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--fundo); color:var(--tinta); font:18px/1.6 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
-  main { max-width:1080px; margin:auto; padding:72px 24px 48px; display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:start; }
+  main { max-width:1080px; margin:auto; padding:72px 24px 48px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:64px; align-items:start; }
   h1 { font:700 clamp(2.3rem,5.5vw,3.9rem)/1.08 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin:0 0 24px; text-wrap:balance; }
   h2 { font:700 1.5rem/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin:0 0 20px; }
   p { margin:0 0 16px; max-width:58ch; }
-  .nome { font-weight:700; color:var(--verde); }
-  .falta { background:#fff0bd; color:#17352d; padding:8px 12px; border-radius:6px; }
   .doar { background:var(--papel); border-radius:16px; padding:32px; border:1px solid var(--linha); }
   fieldset { border:0; padding:0; margin:0 0 20px; display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
   legend { padding:0; margin-bottom:10px; }
@@ -77,7 +72,7 @@ const DADOS = {
   #erro { min-height:1.6em; margin:6px 0 10px; font-size:.95rem; color:var(--sol); }
   [hidden] { display:none !important; }
   footer { max-width:1080px; margin:auto; padding:0 24px 48px; color:var(--suave); overflow-wrap:anywhere; }
-  @media (max-width:800px) { main { grid-template-columns:1fr; gap:32px; padding:40px 18px 32px; } .doar { padding:24px 20px; } footer { padding:0 18px 32px; } }
+  @media (max-width:800px) { main { grid-template-columns:minmax(0,1fr); gap:32px; padding:40px 18px 32px; } .doar { padding:24px 20px; } footer { padding:0 18px 32px; } }
     .menu { position: relative; z-index: 1; display: flex; overflow: hidden; background: #1d3439; border-radius: 6px; font-size: 1rem; line-height: 1.5; }
     .menu a { padding: 16px 24px; border-right: 1px solid #3d5a60; color: #eef4f2; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-decoration: none; }
     .menu a:hover { background: #29444a; }
@@ -100,20 +95,19 @@ const DADOS = {
     <a href="quem-somos.html">Quem somos</a>
     <a href="blog.html">Blog</a>
     <a href="index.html#contato">Contato</a>
-    <a href="doacao.html" class="destaque" aria-current="page">Doar</a>
+    <a href="doacao.html" class="destaque" aria-current="page">Apoiar</a>
   </nav>
 </div>
 <main>
   <section>
     <h1 id="titulo"></h1>
-    <p class="nome" id="nome"></p>
     <div id="historia"></div>
-    <h2 style="margin-top:32px">Como o dinheiro chega às pessoas</h2>
-    <div id="comoChega"></div>
+    <h2 style="margin-top:32px">Para onde vai o dinheiro</h2>
+    <div id="destino"></div>
   </section>
 
   <section class="doar" aria-labelledby="t-doar">
-    <h2 id="t-doar">Faça sua doação</h2>
+    <h2 id="t-doar">Apoie com Pix</h2>
     <fieldset id="valores">
       <legend>Escolha um valor</legend>
       <label class="valor"><input type="radio" name="v" value="20"><span>R$ 20</span></label>
@@ -122,12 +116,12 @@ const DADOS = {
       <label class="valor"><input type="radio" name="v" value=""><span>Outro valor</span></label>
     </fieldset>
     <div id="outro" hidden>
-      <label for="quanto">Quanto você quer doar?</label>
+      <label for="quanto">Com quanto você quer apoiar?</label>
       <div class="quanto"><span>R$</span><input id="quanto" type="text" inputmode="decimal" autocomplete="off" placeholder="35,00" maxlength="10" aria-describedby="erro"></div>
       <p id="erro" role="alert"></p>
     </div>
 
-    <a class="botao cheio" id="mp" target="_blank" rel="noopener noreferrer">Doar com cartão ou Pix</a>
+    <a class="botao cheio" id="mp" target="_blank" rel="noopener noreferrer">Apoiar com cartão</a>
     <p class="nota" id="nota-mp"></p>
 
     <button class="botao vazado" id="pix" type="button">Copiar código Pix</button>
@@ -160,21 +154,17 @@ function valorOk() {
 }
 
 $("titulo").textContent = DADOS.titulo;
-$("nome").textContent = "Organizado por " + DADOS.nome;
-$("nome").hidden = !DADOS.nome;
 $("contato").textContent = DADOS.contato ? "Contato: " + DADOS.contato : "";
 
-function escrever(id, textos, falta) {
-  const prontos = textos.filter(t => t.trim());
-  for (const t of prontos.length ? prontos : [falta]) {
+function escrever(id, textos) {
+  for (const t of textos.filter(t => t.trim())) {
     const p = document.createElement("p");
     p.textContent = t;
-    if (!prontos.length) p.className = "falta";
     $(id).append(p);
   }
 }
-escrever("historia", DADOS.historia, "Falta contar quem vai ser ajudado.");
-escrever("comoChega", DADOS.comoChega, "Campanha em preparação. Antes de abrir as doações, vamos explicar aqui quem recebe e como a ajuda é entregue.");
+escrever("historia", DADOS.historia);
+escrever("destino", DADOS.destino);
 
 // Código Pix "copia e cola" (padrão BR Code do Banco Central)
 const campo = (id, v) => id + String(v.length).padStart(2, "0") + v;
@@ -202,9 +192,8 @@ function atualizar() {
   const link = ((v && mp[v]) || mp.geral || "").trim();
   const ok = link.startsWith("https://");
   if (ok) $("mp").href = link; else $("mp").removeAttribute("href");
-  $("mp").setAttribute("aria-disabled", !ok);
-  $("nota-mp").textContent = !ok ? "Pagamento por cartão ainda não disponível."
-    : !v && reais() ? "No Mercado Pago, escreva o valor de novo: " + emReais(reais()) + "."
+  $("mp").hidden = $("nota-mp").hidden = !ok;
+  $("nota-mp").textContent = !v && reais() ? "No Mercado Pago, escreva o valor de novo: " + emReais(reais()) + "."
     : !mp[v] ? "Você vai para o Mercado Pago. Confira o valor antes de pagar."
     : "Você termina o pagamento no site do Mercado Pago.";
 
@@ -231,7 +220,7 @@ $("pix").addEventListener("click", async () => {
   c.hidden = false;
   try {
     await navigator.clipboard.writeText(c.value);
-    $("aviso").textContent = "Código copiado. Obrigado pela ajuda!";
+    $("aviso").textContent = "Código copiado. Obrigado pelo apoio!";
   } catch {
     c.focus(); c.select();
     $("aviso").textContent = "Copie o código acima e cole no app do seu banco.";
