@@ -45,7 +45,7 @@ const DADOS = {
   :root { --fundo:#0c1c20; --tinta:#eef4f2; --suave:#a3b9ba; --linha:#29444a; --verde:#ffad85; --sol:#ffad85; --papel:#12272c; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--fundo); color:var(--tinta); font:18px/1.6 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
-  main { max-width:1080px; margin:auto; padding:72px 24px 48px; display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:start; }
+  main { max-width:1080px; margin:auto; padding:72px 24px 48px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:64px; align-items:start; }
   h1 { font:700 clamp(2.3rem,5.5vw,3.9rem)/1.08 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin:0 0 24px; text-wrap:balance; }
   h2 { font:700 1.5rem/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin:0 0 20px; }
   p { margin:0 0 16px; max-width:58ch; }
@@ -72,7 +72,7 @@ const DADOS = {
   #erro { min-height:1.6em; margin:6px 0 10px; font-size:.95rem; color:var(--sol); }
   [hidden] { display:none !important; }
   footer { max-width:1080px; margin:auto; padding:0 24px 48px; color:var(--suave); overflow-wrap:anywhere; }
-  @media (max-width:800px) { main { grid-template-columns:1fr; gap:32px; padding:40px 18px 32px; } .doar { padding:24px 20px; } footer { padding:0 18px 32px; } }
+  @media (max-width:800px) { main { grid-template-columns:minmax(0,1fr); gap:32px; padding:40px 18px 32px; } .doar { padding:24px 20px; } footer { padding:0 18px 32px; } }
     .menu { position: relative; z-index: 1; display: flex; overflow: hidden; background: #1d3439; border-radius: 6px; font-size: 1rem; line-height: 1.5; }
     .menu a { padding: 16px 24px; border-right: 1px solid #3d5a60; color: #eef4f2; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-decoration: none; }
     .menu a:hover { background: #29444a; }
