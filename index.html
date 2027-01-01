@@ -38,8 +38,8 @@
     .desenho .cheio { fill: var(--destaque); stroke: none; }
     header, main { position: relative; }
     header {
-      min-height: 88vh;
-      min-height: 88svh;
+      min-height: calc(88vh - 80px);
+      min-height: calc(88svh - 80px);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -77,6 +77,18 @@
     @media (max-width: 760px) { section { grid-template-columns: minmax(0, 1fr); } }
     .doar { display: inline-block; margin-top: 24px; padding: 14px 28px; border-radius: 10px; background: var(--destaque); color: var(--fundo); font-weight: 600; text-decoration: none; }
     .doar:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+    .menu { position: relative; z-index: 1; display: flex; overflow: hidden; background: #1d3439; border-radius: 6px; font-size: 1rem; line-height: 1.5; }
+    .menu a { padding: 16px 24px; border-right: 1px solid #3d5a60; color: #eef4f2; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-decoration: none; }
+    .menu a:hover { background: #29444a; }
+    .menu a[aria-current] { box-shadow: inset 0 -3px #ffad85; }
+    .menu a:focus-visible { outline: 3px solid #eef4f2; outline-offset: -3px; }
+    .menu .destaque { color: #ffad85; text-transform: uppercase; }
+    @media (max-width: 880px) {
+      .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #3d5a60; }
+      .menu a { padding: 13px 16px; border: 0; background: #1d3439; }
+    }
+    body { padding-top: 24px; }
+    .email { color: var(--destaque); font-size: 1.25rem; font-weight: 600; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -87,12 +99,20 @@
     <circle cx="600" cy="0" r="450"/>
     <circle cx="600" cy="0" r="540"/>
   </svg>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="index.html" aria-current="page">Início</a>
+    <a href="index.html#o-que-fazemos">O que fazemos</a>
+    <a href="quem-somos.html">Quem somos</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contato">Contato</a>
+    <a href="doacao.html" class="destaque">Doar</a>
+  </nav>
   <header>
     <h1>gafinato<span>group</span></h1>
     <p>Criamos aplicativos e fazemos marketing digital.</p>
   </header>
   <main>
-    <section>
+    <section id="o-que-fazemos">
       <h2>O que fazemos</h2>
       <ul>
         <li><strong>Ideia e design</strong><span>Concepção, protótipo e telas intuitivas, fáceis de usar todos os dias.</span></li>
@@ -113,6 +133,13 @@
       <div>
         <p>Ajude pessoas afetadas pelo clima, por Pix ou cartão.</p>
         <a class="doar" href="doacao.html">Fazer uma doa&ccedil;&atilde;o</a>
+      </div>
+    </section>
+    <section id="contato">
+      <h2>Contato</h2>
+      <div>
+        <p>Quer falar com a gente? Mande um e-mail:</p>
+        <p><a class="email" href="mailto:gafinato3@gmail.com">gafinato3@gmail.com</a></p>
       </div>
     </section>
   </main>
