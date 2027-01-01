@@ -69,9 +69,6 @@ const DADOS = {
   .botao[aria-disabled=true], .botao:disabled { background:#20383e; border-color:#20383e; color:#a3b9ba; cursor:not-allowed; }
   .nota { font-size:.9rem; color:var(--suave); margin:8px 0 20px; }
   #aviso { min-height:1.6em; font-size:.95rem; margin:12px 0 0; }
-  nav { max-width:1080px; margin:auto; padding:28px 24px 0; }
-  nav a { color:var(--tinta); font-weight:650; font-size:1.4rem; letter-spacing:-.03em; text-decoration:none; }
-  nav span { color:var(--sol); }
   #codigo { background:var(--fundo); color:var(--tinta); width:100%; font:13px/1.4 Consolas, monospace; padding:10px; border:1px solid var(--linha); border-radius:8px; resize:none; margin-top:12px; }
   .quanto { display:flex; align-items:center; gap:10px; margin-top:8px; padding:0 14px; border:2px solid var(--suave); border-radius:10px; font-weight:700; }
   .quanto:focus-within { border-color:var(--sol); }
@@ -81,10 +78,31 @@ const DADOS = {
   [hidden] { display:none !important; }
   footer { max-width:1080px; margin:auto; padding:0 24px 48px; color:var(--suave); overflow-wrap:anywhere; }
   @media (max-width:800px) { main { grid-template-columns:1fr; gap:32px; padding:40px 18px 32px; } .doar { padding:24px 20px; } footer { padding:0 18px 32px; } }
+    .menu { position: relative; z-index: 1; display: flex; overflow: hidden; background: #1d3439; border-radius: 6px; font-size: 1rem; line-height: 1.5; }
+    .menu a { padding: 16px 24px; border-right: 1px solid #3d5a60; color: #eef4f2; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-decoration: none; }
+    .menu a:hover { background: #29444a; }
+    .menu a[aria-current] { box-shadow: inset 0 -3px #ffad85; }
+    .menu a:focus-visible { outline: 3px solid #eef4f2; outline-offset: -3px; }
+    .menu .destaque { color: #ffad85; text-transform: uppercase; }
+    @media (max-width: 880px) {
+      .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #3d5a60; }
+      .menu a { padding: 13px 16px; border: 0; background: #1d3439; }
+    }
+    .topo { max-width: 1080px; margin: auto; padding: 24px 24px 0; }
+    @media (max-width: 800px) { .topo { padding: 24px 18px 0; } }
 </style>
 </head>
 <body>
-<nav><a href="index.html">gafinato<span>group</span></a></nav>
+<div class="topo">
+  <nav class="menu" aria-label="Menu principal">
+    <a href="index.html">Início</a>
+    <a href="index.html#o-que-fazemos">O que fazemos</a>
+    <a href="quem-somos.html">Quem somos</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contato">Contato</a>
+    <a href="doacao.html" class="destaque" aria-current="page">Doar</a>
+  </nav>
+</div>
 <main>
   <section>
     <h1 id="titulo"></h1>

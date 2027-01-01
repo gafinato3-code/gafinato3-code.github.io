@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Gafinato Group</title>
+  <meta name="description" content="Textos de Martinho.">
+  <meta name="theme-color" content="#0c1c20">
+  <style>
+    :root {
+      --fundo: #0c1c20;
+      --linha: #29444a;
+      --texto: #eef4f2;
+      --suave: #a3b9ba;
+      --destaque: #ffad85;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      position: relative;
+      overflow-x: hidden;
+      padding: 0 clamp(24px, 5vw, 72px);
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      font-size: 1.15rem;
+      line-height: 1.6;
+    }
+    .desenho {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(75vw, 78vh);
+      height: auto;
+      fill: none;
+      stroke: var(--linha);
+      stroke-width: 1.5;
+    }
+    .desenho .cheio { fill: var(--destaque); stroke: none; }
+    header, main { position: relative; }
+    header {
+      min-height: 45vh;
+      min-height: 45svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: clamp(40px, 8vh, 88px);
+    }
+    h1 {
+      font-size: clamp(2.6rem, 10vw, 8rem);
+      font-weight: 650;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    h1 span { color: var(--destaque); }
+    header p {
+      max-width: 30ch;
+      margin-top: 28px;
+      font-size: clamp(1.3rem, 2.6vw, 2rem);
+      line-height: 1.35;
+    }
+    section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 24px 48px;
+      padding: clamp(40px, 7vw, 80px) 0;
+      border-top: 1px solid var(--linha);
+    }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+    section p { max-width: 62ch; color: var(--suave); }
+    section p + p { margin-top: 1em; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 20px 0; border-bottom: 1px solid var(--linha); }
+    li:first-child { padding-top: 0; }
+    li:last-child { border: 0; padding-bottom: 0; }
+    li strong { display: block; font-size: 1.25rem; font-weight: 600; }
+    li span { color: var(--suave); }
+    @media (max-width: 760px) { section { grid-template-columns: minmax(0, 1fr); } }
+    .doar { display: inline-block; margin-top: 24px; padding: 14px 28px; border-radius: 10px; background: var(--destaque); color: var(--fundo); font-weight: 600; text-decoration: none; }
+    .doar:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+    .menu { position: relative; z-index: 1; display: flex; overflow: hidden; background: #1d3439; border-radius: 6px; font-size: 1rem; line-height: 1.5; }
+    .menu a { padding: 16px 24px; border-right: 1px solid #3d5a60; color: #eef4f2; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-decoration: none; }
+    .menu a:hover { background: #29444a; }
+    .menu a[aria-current] { box-shadow: inset 0 -3px #ffad85; }
+    .menu a:focus-visible { outline: 3px solid #eef4f2; outline-offset: -3px; }
+    .menu .destaque { color: #ffad85; text-transform: uppercase; }
+    @media (max-width: 880px) {
+      .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #3d5a60; }
+      .menu a { padding: 13px 16px; border: 0; background: #1d3439; }
+    }
+    body { padding-top: 24px; }
+    main { border-top: 1px solid var(--linha); padding: clamp(40px, 6vw, 64px) 0 80px; }
+    main a { color: var(--destaque); }
+    main a:focus-visible, main h2:focus-visible { outline: 3px solid var(--texto); outline-offset: 4px; }
+    .item { padding: 28px 0; border-bottom: 1px solid var(--linha); }
+    .item:first-child { padding-top: 0; }
+    .item:last-child { border: 0; }
+    .item h2 a { color: var(--texto); text-decoration: none; }
+    .item h2 a:hover { color: var(--destaque); }
+    time { display: block; margin: 8px 0; color: var(--suave); font-size: 1rem; }
+    main p { max-width: 62ch; overflow-wrap: anywhere; }
+    .item p { color: var(--suave); }
+    .texto h2 { max-width: 24ch; margin-top: 24px; font-size: clamp(1.9rem, 5vw, 3.2rem); }
+    .texto p { margin-top: 1.1em; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <svg class="desenho" viewBox="0 0 600 600" aria-hidden="true">
+    <circle cx="600" cy="0" r="180" class="cheio"/>
+    <circle cx="600" cy="0" r="270"/>
+    <circle cx="600" cy="0" r="360"/>
+    <circle cx="600" cy="0" r="450"/>
+    <circle cx="600" cy="0" r="540"/>
+  </svg>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="index.html">Início</a>
+    <a href="index.html#o-que-fazemos">O que fazemos</a>
+    <a href="quem-somos.html">Quem somos</a>
+    <a href="blog.html" aria-current="page">Blog</a>
+    <a href="index.html#contato">Contato</a>
+    <a href="doacao.html" class="destaque">Doar</a>
+  </nav>
+  <header>
+    <h1>Blog</h1>
+    <p>Textos de Martinho.</p>
+  </header>
+  <main id="blog"><noscript><p>Para ler os textos, ative o JavaScript no navegador.</p></noscript></main>
+  <script>
+  /* ============================================================
+     TEXTOS DO BLOG. Para publicar um texto novo, copie o modelo,
+     cole logo abaixo de "const TEXTOS = [" e preencha:
+
+     {
+       titulo: `Título do texto`,
+       data: "2027-01-31",   (ano-mês-dia)
+       texto: `Primeiro parágrafo.
+
+     Segundo parágrafo, depois de uma linha em branco.`,
+     },
+     ============================================================ */
+  const TEXTOS = [
+  ];
+  /* ================== FIM DA PARTE EDITÁVEL ================== */
+
+  const area = document.getElementById("blog");
+  const el = (tag, texto, classe) => {
+    const e = document.createElement(tag);
+    if (texto) e.textContent = texto;
+    if (classe) e.className = classe;
+    return e;
+  };
+  const link = (texto, href) => { const a = el("a", texto); a.href = href; return a; };
+  const endereco = t => t.data + "-" + t.titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const quando = t => {
+    const e = el("time", new Date(t.data + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" }));
+    e.dateTime = t.data;
+    return e;
+  };
+  const paragrafos = t => t.texto.trim().split(/\n\s*\n/);
+
+  function mostrar(mudou) {
+    const t = TEXTOS.find(x => endereco(x) === location.hash.slice(1));
+    area.replaceChildren();
+    document.title = (t ? t.titulo : "Blog") + " | Gafinato Group";
+    if (t) {
+      const a = el("article", "", "texto"), h = el("h2", t.titulo);
+      h.tabIndex = -1;
+      a.append(link("Voltar ao blog", "#"), h, quando(t), ...paragrafos(t).map(p => el("p", p)));
+      area.append(a);
+      if (mudou) h.focus({ preventScroll: true });
+      area.scrollIntoView();
+      return;
+    }
+    if (!TEXTOS.length) area.append(el("p", "Em breve, os primeiros textos."));
+    for (const x of [...TEXTOS].sort((a, b) => b.data.localeCompare(a.data))) {
+      const i = el("article", "", "item"), h = el("h2"), p = paragrafos(x)[0];
+      h.append(link(x.titulo, "#" + endereco(x)));
+      i.append(h, quando(x), el("p", p.length > 180 ? p.slice(0, 180).replace(/\s\S*$/, "") + "…" : p));
+      area.append(i);
+    }
+  }
+  addEventListener("hashchange", () => mostrar(true));
+  mostrar(false);
+  </script>
+</body>
+</html>
